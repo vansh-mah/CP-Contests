@@ -1,0 +1,10 @@
+{
+    "files.associations": {
+        "chrono": "cpp",
+        "xstring": "cpp",
+        "utility": "cpp",
+        "vector": "cpp",
+        "queue": "cpp",
+        "iostream": "cpp"
+    }
+}

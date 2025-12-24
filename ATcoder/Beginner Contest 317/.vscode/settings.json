@@ -1,0 +1,9 @@
+{
+    "files.associations": {
+        "chrono": "cpp",
+        "utility": "cpp",
+        "random": "cpp",
+        "vector": "cpp",
+        "xutility": "cpp"
+    }
+}

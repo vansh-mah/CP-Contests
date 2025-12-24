@@ -1,0 +1,8 @@
+{
+    "files.associations": {
+        "xstddef": "cpp",
+        "vector": "cpp",
+        "utility": "cpp",
+        "iostream": "cpp"
+    }
+}

@@ -1,0 +1,106 @@
+#include <bits/stdc++.h>
+
+#include <ext/pb_ds/assoc_container.hpp>
+#include <ext/pb_ds/tree_policy.hpp>
+using namespace __gnu_pbds;
+#define ordered_set tree<int, null_type,less<int>, rb_tree_tag,tree_order_statistics_node_update>
+
+using namespace std;
+#define ll long long
+#define ull unsigned long long
+#define INF 1e18
+#define pb push_back
+#define pr pop_back
+#define rep(a, b, c) for (int(a) = (b); (a) <= (c); ++(a))
+#define irep(a, b, c) for (int(a) = (b); (a) >= (c); --(a))
+#define pi pair<int, int>
+#define pl pair<ll, ll>
+#define vi vector<int>
+#define vb vector<bool>
+#define vl vector<ll>
+#define vpi vector<pair<int, int>>
+#define vpl vector<pair<ll, ll>>
+#define vvi vector<vector<int>>
+#define vvl vector<vector<ll>>
+#define vvvi vector<vector<vector<int>>>
+#define vvvl vector<vector<vector<ll>>>
+ll M = 998244353;
+
+//---------------------------------------------//
+ll gcd(ll _x, ll _y) { return _y == 0 ? _x : gcd(_y, _x % _y);}
+ll lcm(ll _x, ll _y) { return _x * _y / gcd(_x, _y); }
+ll exppow(ll _x, ll _y, ll _M = M) {
+    _x %= _M;
+    ll _r = 1;
+    while (_y > 0) {
+        if (_y % 2) {
+            _r = (_r * _x) % _M;
+        }
+        _x = (_x * _x) % _M;
+        _y /= 2;
+    }
+    return _r;
+}
+ll fracmod(ll _x, ll _y, ll _M = M) {
+    ll _z = gcd(_x, _y);
+    _x = _x / _z;
+    _y = _y / _z;
+    return (_x * exppow(_y, _M - 2, _M)) % _M;
+}
+
+//---------------------------------------------//
+
+ll b, x;
+
+ll foo(vl &a, int k) {
+    ll ret = -x * (k - 1);
+    for (auto &v : a) {
+        ll l = (v + k - 1) / k, vleft = v % k, r = v / k, vright = k - vleft;
+        ret += b * (v * (v - 1) / 2 - vleft * l * (l - 1) / 2 - vright * r * (r - 1) / 2);
+    }
+    return ret;
+}
+
+int findPeak(vl& a, int n)
+{
+    int l = 1, r = a.back(), mid;
+    while (l < r) {
+        mid = (l + r) / 2;
+        if (foo(a, mid) > foo(a, mid + 1)) {
+            r = mid;
+        }
+        else {
+            l = mid + 1;
+        }
+    }
+    return l;
+}
+
+void solve() {
+    int n;
+    cin >> n >> b >> x;
+    vl a(n);
+    for (auto &i : a) {
+        cin >> i;
+    }
+    sort(a.begin(), a.end());
+    cout << foo(a, findPeak(a, n));
+}
+
+int main() {
+    cin.sync_with_stdio(false);
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+
+#ifndef ONLINE_JUDGE
+    freopen("input.txt", "r", stdin);
+    freopen("output.txt", "w", stdout);
+#endif
+
+    int tt = 1;
+    cin >> tt;
+    for (int TT = 1; TT <= tt; TT++) {
+        solve();
+        cout << "\n";
+    }
+}

@@ -1,0 +1,77 @@
+#include <bits/stdc++.h>
+
+#include <ext/pb_ds/assoc_container.hpp>
+#include <ext/pb_ds/tree_policy.hpp>
+using namespace __gnu_pbds;
+#define ordered_set tree<int, null_type,less<int>, rb_tree_tag,tree_order_statistics_node_update>
+
+using namespace std;
+#define ll long long
+#define ull unsigned long long
+#define INF 2e9
+#define pb push_back
+#define pr pop_back
+#define rep(a, b, c) for (int(a) = (b); (a) <= (c); ++(a))
+#define irep(a, b, c) for (int(a) = (b); (a) >= (c); --(a))
+#define pi pair<int, int>
+#define pl pair<ll, ll>
+#define vi vector<int>
+#define vb vector<bool>
+#define vl vector<ll>
+#define vpi vector<pair<int, int>>
+#define vpl vector<pair<ll, ll>>
+#define vvi vector<vector<int>>
+#define vvl vector<vector<ll>>
+#define vvvi vector<vector<vector<int>>>
+ll M = 998244353;
+
+ll fact[300001];
+void factorial()
+{
+    fact[0] = 1;
+    rep(i, 1, 300000) fact[i] = (fact[i - 1] * i) % M;
+}
+
+void solve()
+{
+    string s;
+    cin >> s;
+    int n = s.length();
+    ll x = 0, y = 1, ch = 0;
+    rep(i, 0, n - 1)
+    {
+        int ct = 1;
+        while (i < n - 1 && s[i] == s[i + 1])
+        {
+            i++;
+            ct++;
+        }
+        x += ct - 1;
+        y = (y * ct) % M;
+        ch += ct - 1;
+    }
+    y = (y * fact[ch]) % M;
+    cout << x << " " << y;
+}
+
+int main()
+{
+    cin.sync_with_stdio(false);
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+
+#ifndef ONLINE_JUDGE
+    freopen("input.txt", "r", stdin);
+    freopen("output.txt", "w", stdout);
+#endif
+
+    factorial();
+
+    int tt;
+    cin >> tt;
+    for (int TT = 1; TT <= tt; TT++)
+    {
+        solve();
+        cout << "\n";
+    }
+}

@@ -1,0 +1,10 @@
+{
+    "files.associations": {
+        "iostream": "cpp",
+        "xstring": "cpp",
+        "vector": "cpp",
+        "algorithm": "cpp",
+        "utility": "cpp",
+        "map": "cpp"
+    }
+}
